@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "harmony"
+version = "0.1.0"
+description = "AI-assisted git merge conflict resolver with semantic understanding"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "harmony contributors"}]
+keywords = ["git", "merge-conflict", "ai", "resolver", "diff"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+    "click>=8.0",
+    "rich>=13.0",
+    "httpx>=0.24",
+]
+
+[project.scripts]
+harmony = "harmony.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["harmony*"]
